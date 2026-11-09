@@ -1,0 +1,196 @@
+@import 'tailwindcss';
+@import '@fontsource/piazzolla/latin-400.css';
+@import '@fontsource/piazzolla/latin-400-italic.css';
+@import '@fontsource/piazzolla/latin-600.css';
+@import '@fontsource/piazzolla/latin-700.css';
+@import '@fontsource/piazzolla/latin-800.css';
+@import '@fontsource/host-grotesk/latin-400.css';
+@import '@fontsource/host-grotesk/latin-500.css';
+@import '@fontsource/host-grotesk/latin-700.css';
+@import '@fontsource/geist-mono/latin-400.css';
+@import '@fontsource/geist-mono/latin-500.css';
+
+/* Tokens da direção C — Ficha de Procedência (07 Design System v0.2, 2026-11-09). */
+@theme {
+  --breakpoint-*: initial;
+  --breakpoint-sm: 30rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 75rem;
+  --breakpoint-2xl: 90rem;
+
+  --color-*: initial;
+  /* Verde-arquivo: o fundo de tudo. */
+  --color-bg: #cfe8dd;
+  /* Tinta: seção "para quem é", rodapé, barra fixa, faixa das fichas. */
+  --color-bg-deep: #111614;
+  --color-surface: #ffffff;
+  --color-surface-alt: #e6f3ed;
+  --color-ink: #111614;
+  --color-ink-soft: #3b4a43;
+  --color-ink-inverse: #ffffff;
+  --color-muted-inverse: #c3cfc9;
+  --color-primary: #111614;
+  --color-primary-hover: #b400ff;
+  --color-primary-pressed: #6e009e;
+  /* Ultravioleta: só em barras, carimbo, marcação de diferença, hover e foco. Nunca texto pequeno no verde. */
+  --color-accent: #b400ff;
+  --color-accent-text: #7d00b3;
+  --color-focus: #b400ff;
+  --color-focus-on-deep: #ffffff;
+  --color-error: #9a1b1b;
+  --color-error-surface: #f7e4e4;
+  --color-success: #1c5e3e;
+  --color-success-surface: #ddefe4;
+  --color-disabled: #b7cfc4;
+  --color-disabled-ink: #4f5f58;
+  --color-line: #111614;
+  /* Só fio decorativo (1,64:1): nunca texto. */
+  --color-line-soft: #9db8ac;
+  --color-line-inverse: #3a433f;
+  /* Página de rosto recomposta "em tons de cinza" (07, Mockup da edição). */
+  --color-scan: #e9eae8;
+  --color-transparent: transparent;
+
+  --font-display: 'Piazzolla', Georgia, serif;
+  --font-sans: 'Host Grotesk', system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
+
+  /* Escalam do frame 390 até o 1440 (valores do 07). */
+  --text-h1: clamp(2.5rem, 1.94rem + 2.29vw, 4rem);
+  --text-h1--line-height: 1.05;
+  --text-h2: clamp(2rem, 1.72rem + 1.14vw, 2.75rem);
+  --text-h2--line-height: 1.1;
+  --text-h3: clamp(1.375rem, 1.28rem + 0.38vw, 1.625rem);
+  --text-h3--line-height: 1.2;
+  --text-subtitle: clamp(1.25rem, 0.97rem + 1.14vw, 2rem);
+  --text-subtitle--line-height: 1.25;
+  --text-price-l: clamp(4rem, 3.44rem + 2.29vw, 5.5rem);
+  --text-price-l--line-height: 1;
+  --text-body-l: clamp(1.0625rem, 0.97rem + 0.38vw, 1.3125rem);
+  --text-body-l--line-height: 1.4;
+  --text-body-m: 1.0625rem;
+  --text-body-m--line-height: 1.5;
+  --text-body-s: 0.9375rem;
+  --text-body-s--line-height: 1.45;
+  --text-record: 1.125rem;
+  --text-record--line-height: 1.3;
+  --text-compare: clamp(1.0625rem, 1.02rem + 0.19vw, 1.1875rem);
+  --text-compare--line-height: 1.6;
+  --text-who: clamp(1.25rem, 1.11rem + 0.57vw, 1.625rem);
+  --text-who--line-height: 1.25;
+  --text-button: 1.0625rem;
+  --text-button--line-height: 1.3;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.3;
+  --text-label-l: 0.875rem;
+  --text-label-l--line-height: 1.3;
+  --text-logo: 1.5rem;
+  --text-logo--line-height: 1.1;
+  --text-nav-big: 1.75rem;
+  --text-nav-big--line-height: 1.2;
+
+  --radius-*: initial;
+  --radius-none: 0;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-pill: 999px;
+
+  --motion-duration-instant: 80ms;
+  --motion-duration-fast: 160ms;
+  --motion-duration-base: 240ms;
+  --motion-duration-bar: 600ms;
+  --motion-duration-count: 900ms;
+  --motion-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --motion-ease-out: cubic-bezier(0, 0, 0.2, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-bg font-sans text-body-m text-ink antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-ink-inverse);
+  }
+  /* 07: anel de 3 px em ultravioleta com 2 px de afastamento; sobre a tinta, anel branco (.on-deep). */
+  :focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+  .on-deep :focus-visible,
+  .on-deep:focus-visible {
+    outline-color: var(--color-focus-on-deep);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Label/Mono (07): Geist Mono Medium 12, caixa alta, +4%. */
+@utility label {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Piazzolla: títulos em caixa baixa com inicial maiúscula, tracking 0 (o 07 aperta só o display). */
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/*
+ * Display/XL (07: Piazzolla ExtraBold 135/100%, mobile 58). O título do herói precisa caber na coluna de 7/12, então
+ * escala pela largura da coluna, não só pela tela.
+ */
+@utility text-hero {
+  font-size: clamp(3.25rem, calc((100vw - 2.5rem) / 6.2), 7rem);
+  line-height: 1;
+  @media (width >= 64rem) {
+    font-size: min(8.4375rem, calc((100vw - 5rem) * 0.09));
+  }
+}
+
+/* Papel pautado (07, Erratum slip e /access): fios suaves a cada 32 px. */
+@utility ruled {
+  background-image: repeating-linear-gradient(to bottom, transparent 0 31px, var(--color-line-soft) 31px 32px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+    animation: none !important;
+  }
+}
+
+/*
+ * Grade assimétrica do herói (07): 7 colunas de texto | 5 de ficha, fio vertical de 1 px. Abaixo de 1024 tudo
+ * vira uma coluna: título, páginas, barras, compra (06, Home mobile).
+ */
+.hero-grid {
+  display: grid;
+  grid-template-areas: 'intro' 'mock' 'bars' 'cta';
+}
+@media (width >= 64rem) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 880fr) minmax(0, 560fr);
+    grid-template-areas: 'intro mock' 'cta mock' 'bars ficha';
+    grid-template-rows: auto 1fr auto;
+  }
+}
