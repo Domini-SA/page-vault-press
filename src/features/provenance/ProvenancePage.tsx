@@ -1,5 +1,6 @@
 import { motion } from 'motion/react';
 
+import magnifierImg from '@/assets/photos/magnifier-open-book.jpg';
 import { provenance, versions } from '@/shared/content';
 import { ButtonLink, cn, container, Eyebrow, RecordRow } from '@/shared/design-system';
 import { cascade, cascadeItem } from '@/shared/motion/tokens';
@@ -21,6 +22,16 @@ export function ProvenancePage() {
         <motion.p variants={cascadeItem} className="mt-5 max-w-[40rem] text-body-l text-ink-soft">
           {provenance.body}
         </motion.p>
+        <motion.img
+          variants={cascadeItem}
+          src={magnifierImg}
+          alt={provenance.photoAlt}
+          width={1024}
+          height={683}
+          decoding="async"
+          className="mt-10 aspect-[16/9] w-full border border-line object-cover object-[40%_80%] md:aspect-[21/9]"
+          fetchPriority="high"
+        />
         <motion.dl variants={cascadeItem} className="mt-10 border-b border-line">
           {provenance.rows.map((r) => (
             <RecordRow

@@ -1,3 +1,4 @@
+import ereaderImg from '@/assets/photos/ereader-glasses.jpg';
 import { ctaLabel, erratum, faq, PRICE, pricing } from '@/shared/content';
 import { FEATURED } from '@/shared/editions';
 import {
@@ -32,6 +33,15 @@ export function Pricing() {
           ))}
         </h2>
         <p className="mt-8 max-w-[34rem] text-body-l text-ink-soft">{pricing.body}</p>
+        <img
+          src={ereaderImg}
+          alt={pricing.photoAlt}
+          width={1024}
+          height={683}
+          loading="lazy"
+          decoding="async"
+          className="mt-10 aspect-[3/2] w-full max-w-[34rem] border border-line object-cover object-[60%_50%]"
+        />
       </Reveal>
       <Reveal i={1} className="relative">
         <Stamp

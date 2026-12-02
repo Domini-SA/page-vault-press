@@ -1,3 +1,4 @@
+import wornBooksImg from '@/assets/photos/worn-old-books.jpg';
 import { compare, record } from '@/shared/content';
 import { ButtonLink, cn, DiffText, Eyebrow, RecordRow, Reveal, Section } from '@/shared/design-system';
 
@@ -14,6 +15,15 @@ export function Record() {
           {record.title}
         </h2>
         <p className="mt-6 max-w-[26rem] text-body-l text-ink-soft">{record.body}</p>
+        <img
+          src={wornBooksImg}
+          alt={record.photoAlt}
+          width={1024}
+          height={683}
+          loading="lazy"
+          decoding="async"
+          className="mt-8 aspect-[16/9] w-full max-w-[26rem] border border-line object-cover object-[40%_50%] lg:mt-10 lg:aspect-[4/3]"
+        />
       </Reveal>
       <Reveal i={1} className="self-start border border-line bg-surface">
         <div className="on-deep flex min-h-14 items-center justify-between gap-4 bg-bg-deep px-4 py-3 text-ink-inverse md:px-6">

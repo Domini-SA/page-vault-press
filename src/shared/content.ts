@@ -95,6 +95,7 @@ export const record = {
   eyebrow: `Case ${RECORD.id} · What you get`,
   title: 'What’s in the record',
   body: 'One purchase gives you the files, the notes and every later correction. We keep this record for each edition and show it before you pay.',
+  photoAlt: 'Worn nineteenth-century books with frayed cloth spines, leaning on a wooden shelf.',
   head: `PageVault Editions — Record ${RECORD.id}`,
   headRight: `${FEATURED.title} · ${FEATURED.firstPrinted}`,
   rows: [
@@ -184,6 +185,7 @@ export const who = {
 export const shelf = {
   eyebrow: 'The shelf · Four editions',
   title: 'Each edition keeps its own record',
+  photoAlt: 'A row of leather-bound antique books with gilt spines on a wooden shelf.',
   cols: { edition: 'Edition', first: 'First printed', free: 'Free to reprint', price: 'Price' },
   caption: 'Four editions with the year each was first printed and the year it became free to reprint in the UK',
   current: 'You are here',
@@ -195,6 +197,7 @@ export const pricing = {
   eyebrow: 'Price',
   title: ['One edition, one price.', 'Every correction after that is free.'],
   body: 'You pay once, by card, in US dollars. No subscription, no account to keep: your library opens with the email you used.',
+  photoAlt: 'An e-reader in an open cover on a pale desk, with reading glasses in front of it.',
   tagLabel: 'Price · One edition',
   tagBody: 'One-time payment, card only. EPUB, PDF and Kindle files, with every future correction free.',
   compactMeta: 'One-time',
@@ -435,6 +438,7 @@ export const provenance = {
   eyebrow: 'Provenance · How we check',
   title: 'Where each text comes from, and what we changed',
   body: 'Every edition carries a record. This page explains how we fill it in, so you can check our work instead of trusting it.',
+  photoAlt: 'An open reference book on a dark desk, with a magnifying glass and a fountain pen resting on the page.',
   rows: [
     {
       key: 'Source edition',

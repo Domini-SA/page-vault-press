@@ -1,3 +1,4 @@
+import shelfImg from '@/assets/photos/shelf-leather-spines.jpg';
 import { PRICE, shelf, who } from '@/shared/content';
 import { AXIS, EDITIONS, FEATURED, freeToReprint } from '@/shared/editions';
 import { cn, container, Eyebrow, Reveal, Rule, Stamp, VigenciaBar } from '@/shared/design-system';
@@ -45,12 +46,25 @@ export function Shelf() {
     <section id="editions" aria-labelledby="shelf-title" className="relative">
       <Rule className="absolute inset-x-0 top-0" />
       <div className={cn(container, 'py-16 md:py-24')}>
-        <Reveal>
-          <Eyebrow>{shelf.eyebrow}</Eyebrow>
-          <h2 id="shelf-title" className="mt-4 display text-h2 font-extrabold">
-            {shelf.title}
-          </h2>
-        </Reveal>
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,36rem)] lg:items-end lg:gap-16">
+          <Reveal>
+            <Eyebrow>{shelf.eyebrow}</Eyebrow>
+            <h2 id="shelf-title" className="mt-4 display text-h2 font-extrabold">
+              {shelf.title}
+            </h2>
+          </Reveal>
+          <Reveal i={1}>
+            <img
+              src={shelfImg}
+              alt={shelf.photoAlt}
+              width={1024}
+              height={545}
+              loading="lazy"
+              decoding="async"
+              className="aspect-[16/9] w-full border border-line object-cover sm:aspect-[2/1]"
+            />
+          </Reveal>
+        </div>
         <Reveal i={1} className="mt-10">
           <table className="w-full table-fixed border-collapse text-left">
             <caption className="sr-only">{shelf.caption}</caption>
